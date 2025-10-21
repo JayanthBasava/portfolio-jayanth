@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jayanth Basava — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#07080b;
+      --card:#0f1724;
+      --muted:#bfc7d6;
+      --accent1:#7c3aed; /* royal purple */
+      --accent2:#06b6d4; /* teal highlight */
+      --accent-gradient: linear-gradient(135deg,var(--accent1),#4f46e5 45%, var(--accent2));
+      --card-radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      background:
+        radial-gradient(800px 400px at 10% 10%, rgba(124,58,237,0.08), transparent 6%),
+        radial-gradient(600px 300px at 90% 90%, rgba(6,182,212,0.06), transparent 8%),
+        var(--bg);
+      color:#e6eef8;
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:28px;
+    }
+
+    .wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns: 1fr;gap:24px;}
+    header.site{
+      position:sticky;top:0;z-index:100;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      background:rgba(15,23,36,0.9);
+      padding:18px 22px;border-radius:16px;border:1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      backdrop-filter: blur(6px);
+    }
+    .brand{
+      display:flex;align-items:center;gap:14px;
+    }
+    .profile-photo {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      padding: 3px;
+      box-shadow: 0 0 15px rgba(124,58,237,0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .profile-photo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(6,182,212,0.35);
+    }
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .brand h1{font-size:1.2rem;margin:0;letter-spacing:0.2px}
+    .brand p{margin:0;font-size:0.82rem;color:var(--muted)}
+    .contact{text-align:right;font-size:0.92rem;}
+    .contact a{color:var(--muted);text-decoration:none;display:inline-block;margin-left:8px}
+    .contact .primary{color:var(--accent1);font-weight:600}
+
+    .hero{display:grid;grid-template-columns: 1fr 320px;gap:18px;align-items:center;}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--card-radius); padding:20px;
+      border:1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      transition: transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 20px 50px rgba(2,6,23,0.65); }
+    .objective h2{ margin:0 0 8px 0; color:var(--accent1); font-size:1.05rem}
+    .objective p{ color:var(--muted); margin:0; font-size:0.97rem; white-space:pre-wrap; }
+
+    .summary{
+      padding:18px; border-radius:12px; background: linear-gradient(180deg, rgba(124,58,237,0.06), rgba(6,182,212,0.02));
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .summary h3{margin:0 0 12px 0;color:white}
+    .summary dl{margin:0}
+    .summary dt{font-size:0.82rem;color:var(--muted);margin-top:10px}
+    .summary dd{margin:2px 0 8px 0;font-weight:600}
+
+    .grid-2{display:grid;grid-template-columns: 1fr 360px;gap:24px}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .section-title .dot{width:10px;height:10px;border-radius:50%;background:var(--accent1);box-shadow:0 6px 18px rgba(124,58,237,0.14)}
+    .section-title h3{margin:0;color:var(--accent1);font-size:1rem}
+
+    .projects .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .project{
+      padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.06);
+    }
+    .project h4{margin:0 0 6px 0;color:white}
+    .project p{margin:0;color:var(--muted);font-size:0.92rem}
+
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{
+      padding:8px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);font-weight:600;font-size:0.85rem;color:var(--muted)
+    }
+
+    .timeline{display:flex;flex-direction:column;gap:12px}
+    .event{display:flex;gap:12px;align-items:flex-start}
+    .event .marker{width:12px;height:12px;border-radius:50%;background:var(--accent2);margin-top:6px}
+    .event .body{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    .event h4{margin:0;font-size:0.95rem}
+    .event p{margin:6px 0 0 0;color:var(--muted);font-size:0.9rem}
+
+    .list{display:flex;flex-direction:column;gap:8px}
+    .list .item{padding:10px;border-radius:10px;background:var(--card);border:1px dashed rgba(255,255,255,0.02);color:var(--muted);font-size:0.92rem}
+
+    footer{margin-top:22px;text-align:center;color:var(--muted);font-size:0.85rem;padding:16px}
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .contact{text-align:left}
+      .summary{order:3}
+    }
+
+    .fade-in{animation:fade .7s cubic-bezier(.2,.9,.3,1) both}
+    .stagger > *{opacity:0;transform:translateY(8px);animation:enter .55s cubic-bezier(.2,.9,.3,1) forwards}
+    .stagger > *:nth-child(1){animation-delay:0.08s}
+    .stagger > *:nth-child(2){animation-delay:0.16s}
+    .stagger > *:nth-child(3){animation-delay:0.24s}
+    .stagger > *:nth-child(4){animation-delay:0.32s}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+    @keyframes enter{to{opacity:1;transform:none}}
+    .muted{color:var(--muted)}
+    .small{font-size:0.84rem}
+    .decl{font-size:0.85rem;color:var(--muted);padding:12px;background:rgba(255,255,255,0.01);border-radius:10px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site fade-in">
+      <div class="brand">
+        <div class="profile-photo">
+          <img src="profile.jpg" alt="Jayanth Basava" />
+        </div>
+        <div>
+          <h1>Jayanth Basava</h1>
+          <p class="muted">Aspiring IT professional • B.Tech CSE (AI & ML)</p>
+        </div>
+      </div>
+
+      <div class="contact small">
+        <div><span class="muted">Phone:</span> <span class="primary">+91 99088 18448</span></div>
+        <div><span class="muted">Email:</span> <a class="primary" href="mailto:jayanthbasava55@gmail.com">jayanthbasava55@gmail.com</a></div>
+        <div><span class="muted">LinkedIn:</span> <a class="primary" href="https://www.linkedin.com/in/jayanth-basava-b7083327a" target="_blank" rel="noopener">linkedin.com/in/jayanth-basava-b7083327a</a></div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="card objective fade-in">
+        <div class="section-title"><div class="dot"></div><h3>Career Objective</h3></div>
+        <p class="muted small">
+Aspiring to secure a dynamic role within the IT industry, I aim to channel my fresh perspective, knowledge, and skills towards propelling organizational success. Passionate about continuous learning and mastering various domains, I'm prepared to drive significant impact through sharp problem-solving, keen attention to detail, and an unwavering commitment to excellence.
+        </p>
+      </div>
+
+      <aside class="summary card fade-in">
+        <h3>Quick Summary</h3>
+        <dl>
+          <dt>Degree</dt>
+          <dd>B.Tech - CSE (AI & ML) — 80% (Swarna Bharathi Institute of Science and Technology, Khammam) 2022–2026</dd>
+          <dt>Secondary</dt>
+          <dd>Board of Intermediate - MPC — 93.6% (Krishnaveni Junior College) 2020–2022</dd>
+          <dt>SSC</dt>
+          <dd>Board of Secondary Education — 100% (Triveni Talent School) 2019–2020</dd>
+          <dt>Languages</dt>
+          <dd>English, Telugu</dd>
+          <dt>Personal</dt>
+          <dd>DOB: 15/12/2004 • Nationality: Indian • Marital Status: Unmarried</dd>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="grid-2">
+      <div>
+        <!-- Technical Skills -->
+        <div class="card fade-in stagger">
+          <div class="section-title"><div class="dot"></div><h3>Technical Skills</h3></div>
+          <div class="chips">
+            <div class="chip">Java</div><div class="chip">C</div><div class="chip">Python</div><div class="chip">HTML</div><div class="chip">CSS</div>
+            <div class="chip">SQL - MySQL</div><div class="chip">Django</div><div class="chip">MS365</div><div class="chip">Vertex AI</div>
+            <div class="chip">Cisco Packet Tracer</div><div class="chip">Eclipse</div><div class="chip">Canva</div><div class="chip">TurboC</div>
+            <div class="chip">VS Code</div><div class="chip">Wix</div><div class="chip">Data Structures</div><div class="chip">Operating Systems</div>
+            <div class="chip">Computer Networks</div><div class="chip">OOP</div>
+          </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="card fade-in" style="margin-top:16px">
+          <div class="section-title"><div class="dot"></div><h3>Projects</h3></div>
+          <div class="projects project-grid">
+            <div class="project"><h4>MASTER MORSE</h4><p>A no-code based web application (Morse code translator).</p></div>
+            <div class="project"><h4>SwaraAI</h4><p>AI vocal trainer for Indian classical music.</p></div>
+            <div class="project"><h4>KMRL Metro-Verse</h4><p>AI Powered Automated Maintenance System.</p></div>
+            <div class="project"><h4>Need a Hand</h4><p>Marketplace connecting local service providers with users.</p></div>
+          </div>
+        </div>
+
+        <!-- Internships -->
+        <div class="card fade-in" style="margin-top:16px">
+          <div class="section-title"><div class="dot"></div><h3>Internships</h3></div>
+          <div class="list">
+            <div class="item">Cisco Networking Internship</div>
+            <div class="item">InternPe Python Programming Internship</div>
+          </div>
+        </div>
+
+        <!-- Extra Curricular -->
+        <div class="card fade-in" style="margin-top:16px">
+          <div class="section-title"><div class="dot"></div><h3>Extra-Curricular</h3></div>
+          <div class="list small">
+            <div class="item">Participating in SMART INDIA HACKATHON 2025</div>
+            <div class="item">Member in INNOVATION CELL, SBIT</div>
+            <div class="item">Participating in Gen AI EXCHANGE HACKATHON</div>
+            <div class="item">Ranked #9 in district level IDEATHON</div>
+            <div class="item">Participated in RESEARCH FUSION PAPER CHALLENGE</div>
+            <div class="item">Organized and volunteered in college fests</div>
+            <div class="item">Ranked #2 in district level Mobile Photography Contest</div>
+            <div class="item">Scored #599 rank in ICAT Test</div>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="card fade-in" style="margin-top:16px">
+          <div class="section-title"><div class="dot"></div><h3>Certifications</h3></div>
+          <div class="list small">
+            <div class="item">Micro certified with UI Builder, Flow Designer, Welcome to ServiceNow by ServiceNow University</div>
+            <div class="item">Certified in Networking and Web technologies course by Infosys SpringBoard</div>
+            <div class="item">Certified in Google Analytics, Generative AI, Data Science, IBM storage for AI & Big Data, Communication skills courses by IBM SkillBuild</div>
+            <div class="item">Cybersecurity Essentials, Getting Started with Cisco Packet Tracer by Cisco Networking Academy</div>
+          </div>
+          <div style="margin-top:12px">
+            <div class="section-title"><div class="dot"></div><h3>Badges</h3></div>
+            <div class="list small">
+              <div class="item">Introduction to Generative AI</div>
+              <div class="item">Introduction to Large Language Models</div>
+              <div class="item">Introduction to Responsible AI</div>
+              <div class="item">Prompt Design in Vertex AI</div>
+              <div class="item">Responsible AI: Applying AI Principles with Google Cloud</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card fade-in">
+          <div class="section-title"><div class="dot"></div><h3>Education</h3></div>
+          <div class="timeline">
+            <div class="event"><div class="marker"></div><div class="body"><h4>B.Tech - CSE (AI & ML) — Swarna Bharathi Institute of Science and Technology</h4><p class="muted small">2022–2026 • 80%</p></div></div>
+            <div class="event"><div class="marker"></div><div class="body"><h4>Board of Intermediate - MPC — Krishnaveni Junior College</h4><p class="muted small">2020–2022 • 93.6%</p></div></div>
+            <div class="event"><div class="marker"></div><div class="body"><h4>Board of Secondary Education — Triveni Talent School</h4><p class="muted small">2019–2020 • 100%</p></div></div>
+          </div>
+        </div>
+
+        <div class="card fade-in" style="margin-top:16px">
+          <div class="section-title"><div class="dot"></div><h3>Personal Details</h3></div>
+          <div class="list small">
+            <div class="item">Date of Birth: 15/12/2004</div>
+            <div class="item">Religion: Hindu</div>
+            <div class="item">Nationality: Indian</div>
+            <div class="item">Marital Status: Unmarried</div>
+            <div class="item">Address: H.No.:2-5-589/2, PCK Thota, Khammam, Telangana.</div>
+            <div class="item">Languages: English, Telugu</div>
+            <div class="item">Hobbies: Cooking, Learning Something New Every Day, Singing, Exploring new technologies, Listening to music.</div>
+          </div>
+        </div>
+
+        <div class="card fade-in" style="margin-top:16px">
+          <div class="section-title"><div class="dot"></div><h3>Declaration</h3></div>
+          <div class="decl small">
+            I hereby declare that all the above information provided is true to the best of my knowledge.
+            <div style="margin-top:10px;font-weight:700">— Jayanth Basava</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+<footer>© 2025 Jayanth Basava — All rights reserved.</footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jayanth Basava | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --secondary: #06b6d4;
+      --text: #1e293b;
+      --muted: #64748b;
+      --bg: #ffffff;
+      --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      scroll-behavior: smooth;
+      line-height: 1.6;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 8%;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      z-index: 100;
+    }
+    .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: var(--primary); }
+    .contact-btn {
+      background: var(--gradient);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.3s;
+    }
+    .contact-btn:hover { opacity: 0.9; }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 80px 8%;
+      flex-wrap: wrap;
+      background: linear-gradient(180deg, #fff, #f9fafb);
+    }
+    .hero-text { flex: 1 1 400px; padding-right: 30px; }
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--text);
+    }
+    .hero-text h1 span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero-text p { color: var(--muted); margin-bottom: 25px; font-size: 1.05rem; }
+    .btn-primary {
+      background: var(--gradient);
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 8px 20px rgba(124,58,237,0.3);
+      transform: translateY(-3px);
+    }
+    .hero-image { flex: 1 1 300px; display: flex; justify-content: center; position: relative; }
+    .hero-image img {
+      width: 320px; height: 320px; border-radius: 20px; object-fit: cover;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Section */
+    section { padding: 70px 8%; }
+    h2.section-title {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-align: center;
+    }
+
+    /* Education */
+    .timeline { max-width: 800px; margin: auto; }
+    .timeline-item {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--primary);
+    }
+    .timeline-item h3 { margin-bottom: 5px; color: var(--primary); }
+
+    /* Skills */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .chip {
+      background: rgba(124,58,237,0.08);
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      color: var(--text);
+      border: 1px solid rgba(124,58,237,0.1);
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(124,58,237,0.2);
+    }
+    .project-card h3 { color: var(--primary); margin-bottom: 10px; }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .modal-content {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 30px;
+      max-width: 500px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .close-btn {
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    /* Lists */
+    .list { max-width: 800px; margin: auto; color: var(--muted); }
+    .list div { background: #fff; margin-bottom: 10px; padding: 12px 18px; border-radius: var(--radius); box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media(max-width:900px){
+      .hero { flex-direction: column; text-align: center; }
+      .hero-text { padding-right: 0; }
+      .hero-image img { width: 250px; height: 250px; margin-top: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Jayanth</div>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+    </nav>
+    <a href="mailto:jayanthbasava55@gmail.com" class="contact-btn">Contact</a>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <h1>Hello, I’m <span>Jayanth Basava</span></h1>
+      <p>Ambitious IT student specializing in Artificial Intelligence and Machine Learning. Passionate about innovative technology, creative design, and building intelligent solutions that make a difference.</p>
+      <a href="#projects" class="btn-primary">View My Work</a>
+    </div>
+    <div class="hero-image"><img src="profile.jpg" alt="Jayanth Basava"></div>
+  </section>
+
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>B.Tech — CSE (AI & ML)</h3>
+        <p>Swarna Bharathi Institute of Science and Technology — 2022–2026 — 80%</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Intermediate — MPC</h3>
+        <p>Krishnaveni Junior College — 2020–2022 — 93.6%</p>
+      </div>
+      <div class="timeline-item">
+        <h3>SSC — Triveni Talent School</h3>
+        <p>2019–2020 — 100%</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="chips">
+      <div class="chip">Java</div><div class="chip">C</div><div class="chip">Python</div><div class="chip">HTML</div>
+      <div class="chip">CSS</div><div class="chip">SQL</div><div class="chip">Django</div><div class="chip">MS365</div>
+      <div class="chip">Vertex AI</div><div class="chip">Cisco Packet Tracer</div><div class="chip">Wix</div>
+      <div class="chip">Operating Systems</div><div class="chip">Data Structures</div><div class="chip">Computer Networks</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects">
+      <div class="project-card" onclick="openModal('MASTER MORSE','A no-code based web application for Morse code translation.')">
+        <h3>MASTER MORSE</h3>
+      </div>
+      <div class="project-card" onclick="openModal('SwaraAI','AI Vocal Trainer for Indian Classical Music.')">
+        <h3>SwaraAI</h3>
+      </div>
+      <div class="project-card" onclick="openModal('KMRL Metro-Verse','AI powered automated maintenance system for metro services.')">
+        <h3>KMRL Metro-Verse</h3>
+      </div>
+      <div class="project-card" onclick="openModal('Need a Hand','Two-sided platform connecting service providers with local users.')">
+        <h3>Need a Hand</h3>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2 class="section-title">Certifications & Badges</h2>
+    <div class="list">
+      <div>ServiceNow Micro-Certifications: UI Builder, Flow Designer, Basics</div>
+      <div>Infosys Springboard — Networking & Web Technologies</div>
+      <div>IBM SkillBuild — Data Science, AI, Communication Skills</div>
+      <div>Cisco Networking Academy — Cybersecurity Essentials, Packet Tracer</div>
+      <div>Google Cloud — Generative AI, Prompt Design, Responsible AI</div>
+    </div>
+  </section>
+
+  <section id="personal">
+    <h2 class="section-title">Personal Details</h2>
+    <div class="list">
+      <div><b>DOB:</b> 15/12/2004</div>
+      <div><b>Address:</b> H.No.:2-5-589/2, PCK Thota, Khammam, Telangana</div>
+      <div><b>Languages:</b> English, Telugu</div>
+      <div><b>Hobbies:</b> Cooking, Singing, Exploring Tech, Learning Daily</div>
+    </div>
+    <div class="list">
+      <div><b>Declaration:</b> I hereby declare that all the above information is true to the best of my knowledge. — <i>Jayanth Basava</i></div>
+    </div>
+  </section>
+
+  <footer>© 2025 Jayanth Basava — Designed & Developed by Jayanth</footer>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(title, desc) {
+      document.getElementById('modal').style.display = 'flex';
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalDesc').innerText = desc;
+    }
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+    window.onclick = function(e) {
+      if (e.target === document.getElementById('modal')) closeModal();
+    }
+  </script>
+
+</body>
+</html>
